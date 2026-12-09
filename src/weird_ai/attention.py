@@ -109,7 +109,9 @@ class CausalAttention(nn.Module):
         attention_scores = queries @ keys.transpose(-2, -1) / (output_dim ** 0.5)
         
         # 3. Mask future tokens.
-        attention_scores = attention_scores.masked_fill(self.mask == 1, float('-inf'))
+        num_tokens = x.shape[1]
+        attention_scores = attention_scores.masked_fill(
+            self.mask.bool()[:num_tokens, :num_tokens], float('-inf'))
 
         # 4. Apply softmax.
         attention_weights = torch.softmax(attention_scores, dim=-1)

@@ -1,0 +1,9 @@
+{
+    "model_name": "Weird AI",
+    "training_stage": "Pretraining + 100 mini-GRPO updates",
+    "settings": {
+        "learning_rate": 5e-05,
+        "num_rollouts": 4,
+        "prompt": "love is"
+    }
+}

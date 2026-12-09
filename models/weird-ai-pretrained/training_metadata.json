@@ -1,0 +1,6 @@
+{
+    "model_name": "Weird AI",
+    "training_stage": "Pretraining",
+    "final_train_loss": 1.49685800075531,
+    "final_val_loss": 1.6923671960830688
+}

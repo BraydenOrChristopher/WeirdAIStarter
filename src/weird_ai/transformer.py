@@ -3,7 +3,7 @@ from torch import nn as nn
 #Other classes
 from weird_ai.layer_norm import LayerNorm
 from weird_ai.feed_forward import FeedForward
-from weird_ai.attention import SelfAttention
+from weird_ai.attention import CausalAttention
 
 class TransformerBlock(nn.Module):
     # TODO 
@@ -15,10 +15,12 @@ class TransformerBlock(nn.Module):
         self.norm1 = LayerNorm(emb_dim)
         self.norm2 = LayerNorm(emb_dim)
 
-        #  - SelfAttention from previous assignment
-        self.attention = SelfAttention(
+        #  - CasualAttention from previous assignment
+        self.attention = CausalAttention(
             embedding_dim=emb_dim,
             output_dim=emb_dim,
+            context_length=context_length,
+            dropout=dropout,
             qkv_bias=qkv_bias
         )
 
@@ -30,7 +32,7 @@ class TransformerBlock(nn.Module):
     def forward(self, x):
         shortcut = x
         x = self.norm1(x)
-        x, _ = self.attention(x)
+        x = self.attention(x)
         x = self.dropout(x)
         x = x + shortcut
 
